@@ -225,7 +225,15 @@ class PublicVotingSettingsView(PermissionRequired, FormView):
         return self.request.path
 
     def form_valid(self, form):
+        created = not form.instance.pk
         form.save()
+        if created or form.has_changed():
+            self.request.event.log_action(
+                "pretalx_public_voting.settings.changed",
+                person=self.request.user,
+                orga=True,
+                data={key: form.cleaned_data.get(key) for key in form.changed_data},
+            )
         return super().form_valid(form)
 
     def get_object(self):

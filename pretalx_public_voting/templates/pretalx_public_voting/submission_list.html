@@ -107,15 +107,15 @@
                     </div>
                 </div>
             {% empty %}
-                <p>No submissions yet.</p>
+                <p>{% translate "No submissions yet." %}</p>
             {% endfor %}
             {% include "common/includes/pagination.html" %}
 
             <div id="save-bar">
                 <i class="fa fa-spinner animate-spin d-none"></i>
                 <div id="js-save" class="m-2">
-                    <span class="badge color-primary pretalx-vote-badge-primary d-none">Saving…</span>
-                    <span class="badge color-success pretalx-vote-badge-success d-none">Saved!</span>
+                    <span class="badge color-primary pretalx-vote-badge-primary d-none">{% translate "Saving…" %}</span>
+                    <span class="badge color-success pretalx-vote-badge-success d-none">{% translate "Saved!" %}</span>
                 </div>
                 <noscript>
                     <button class="btn btn-lg btn-info" name="action" value="manual">{% trans "Save!" %}</button>

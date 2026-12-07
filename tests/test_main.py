@@ -4,13 +4,15 @@ import pytest
 from django import forms
 from django.core import mail
 from django.test import RequestFactory
-from django.urls import reverse
+from django.urls import resolve, reverse
 from django.utils.timezone import now
 from django_scopes import scope, scopes_disabled
 
 from pretalx.event.domain.event import copy_event_data, initialise_event
 from pretalx.event.domain.plugins import enable_plugin
 from pretalx.event.models import Event
+from pretalx.person.enums import EmailVerificationState
+from pretalx.person.models import User
 from pretalx.submission.models import Track
 
 from pretalx_public_voting.exporters import PublicVotingCSVExporter
@@ -30,40 +32,68 @@ TALKS_URL_NAME = "plugins:pretalx_public_voting:talks"
 
 
 @pytest.mark.django_db
-def test_orga_can_access_settings(orga_client, event):
+def test_orga_can_access_settings_without_opening_voting(orga_client, event):
     response = orga_client.get(
         reverse(SETTINGS_URL_NAME, kwargs={"event": event.slug}), follow=True
     )
     assert response.status_code == 200
+    with scopes_disabled():
+        assert not PublicVotingSettings.objects.filter(event=event).exists()
+    orga_client.logout()
+    response = orga_client.get(reverse(SIGNUP_URL_NAME, kwargs={"event": event.slug}))
+    assert response.status_code == 404
 
 
 @pytest.mark.django_db
-def test_reviewer_cannot_access_settings(review_client, event):
-    response = review_client.get(
-        reverse(SETTINGS_URL_NAME, kwargs={"event": event.slug})
+@pytest.mark.parametrize("user_kind", ("anonymous", "no_access", "reviewer"))
+@pytest.mark.parametrize("method", ("get", "post"))
+def test_settings_rejects_unauthorised(client, event, review_user, user_kind, method):
+    if user_kind == "reviewer":
+        client.force_login(review_user)
+    elif user_kind == "no_access":
+        client.force_login(
+            User.objects.create_user(
+                email="nobody@example.org",
+                password="nobodypw1!",
+                email_verification_state=EmailVerificationState.VERIFIED,
+            )
+        )
+    response = getattr(client, method)(
+        reverse(SETTINGS_URL_NAME, kwargs={"event": event.slug}),
+        {"min_score": "1", "max_score": "3"} if method == "post" else None,
     )
-    assert response.status_code == 404
+    if user_kind == "anonymous":
+        assert response.status_code == 302
+        assert "/login/" in response.url
+    else:
+        assert response.status_code == 404
+    with scopes_disabled():
+        assert not PublicVotingSettings.objects.filter(event=event).exists()
 
 
 @pytest.mark.django_db
 def test_orga_can_save_settings(orga_client, event):
     url = reverse(SETTINGS_URL_NAME, kwargs={"event": event.slug})
-    response = orga_client.post(
-        url,
-        {
-            "min_score": "1",
-            "max_score": "3",
-            "anonymize_speakers": "",
-            "show_session_image": "on",
-            "show_session_description": "",
-        },
-        follow=True,
-    )
+    data = {
+        "min_score": "1",
+        "max_score": "3",
+        "anonymize_speakers": "",
+        "show_session_image": "on",
+        "show_session_description": "",
+    }
+    response = orga_client.post(url, data, follow=True)
     assert response.status_code == 200
     with scopes_disabled():
         settings = PublicVotingSettings.objects.get(event=event)
     assert settings.min_score == 1
     assert settings.max_score == 3
+
+    orga_client.post(url, data)
+    with scopes_disabled():
+        log = event.logged_actions().get(
+            action_type="pretalx_public_voting.settings.changed"
+        )
+    assert log.display == "The public voting settings have been modified."
 
 
 @pytest.mark.django_db
@@ -125,13 +155,17 @@ def test_signup_rejects_unlisted_email(client, voting_settings):
 
 
 @pytest.mark.django_db
-def test_signup_allows_listed_email(client, voting_settings):
+@pytest.mark.parametrize("email", ("allowed@example.com", "Allowed@Example.COM"))
+def test_signup_allows_listed_email(client, voting_settings, email):
+    event = voting_settings.event
     voting_settings.allowed_emails = "allowed@example.com"
     voting_settings.save()
-    url = reverse(SIGNUP_URL_NAME, kwargs={"event": voting_settings.event.slug})
-    response = client.post(url, {"email": "allowed@example.com"}, follow=True)
+    url = reverse(SIGNUP_URL_NAME, kwargs={"event": event.slug})
+    response = client.post(url, {"email": email}, follow=True)
     assert response.status_code == 200
     assert len(mail.outbox) == 1
+    signed = event_sign(hash_email("allowed@example.com", event), event)
+    assert signed in mail.outbox[0].body
 
 
 @pytest.mark.django_db
@@ -281,10 +315,13 @@ def test_nav_event_settings_signal(orga_user, event):
     request = factory.get("/")
     request.user = orga_user
     request.event = event
-    request.resolver_match = type("Match", (), {"url_name": ""})()
+    request.resolver_match = resolve(
+        reverse(SETTINGS_URL_NAME, kwargs={"event": event.slug})
+    )
     result = public_voting_settings(sender=event, request=request)
     assert len(result) == 1
     assert result[0]["label"] == "Public voting"
+    assert result[0]["active"] is True
 
 
 @pytest.mark.django_db
@@ -374,8 +411,8 @@ def test_register_data_exporter_signal(event):
 
 @pytest.mark.django_db
 def test_event_copy_without_settings(event):
-    assert copy_event_settings(sender=event, other=event.slug) is None
     with scopes_disabled():
+        assert copy_event_settings(sender=event, other=event.slug) is None
         assert not PublicVotingSettings.objects.filter(event=event).exists()
 
 
