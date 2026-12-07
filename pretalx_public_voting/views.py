@@ -233,9 +233,9 @@ class PublicVotingSettingsView(PermissionRequired, FormView):
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
-        settings, _ = PublicVotingSettings.objects.get_or_create(
-            event=self.request.event
-        )
+        settings = PublicVotingSettings.for_event(
+            self.request.event
+        ) or PublicVotingSettings(event=self.request.event)
         return {"instance": settings, "locales": self.request.event.locales, **kwargs}
 
     def get_context_data(self, **kwargs):

@@ -89,6 +89,8 @@ class PublicVotingSettings(models.Model):
         help_text=_("If no session type is selected, then all submissions are shown."),
     )
 
+    objects = ScopedManager(event="event")
+
     def __str__(self):
         return f"PublicVotingSettings(event={self.event})"
 

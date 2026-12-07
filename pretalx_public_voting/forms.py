@@ -37,7 +37,7 @@ class SignupForm(forms.Form):
         email = self.cleaned_data.get("email").strip().lower()
         if not self.voting_settings.allowed_email_list:
             return email
-        if email.strip().lower() in self.voting_settings.allowed_email_list:
+        if email in self.voting_settings.allowed_email_list:
             return email
         raise forms.ValidationError(_("This address is not allowed to cast a vote."))
 
