@@ -341,6 +341,8 @@ def test_hash_email_deterministic(event):
     h2 = hash_email("test@example.com", event)
     assert h1 == h2
     assert len(h1) == 32
+    with override_settings(SECRET_KEY="another-secret"):
+        assert hash_email("test@example.com", event) != h1
 
 
 @pytest.mark.django_db

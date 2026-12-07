@@ -1,13 +1,16 @@
 from contextlib import suppress
-from hashlib import blake2b
 
 from django.core import signing
+from django.utils.crypto import salted_hmac
 
 
 def hash_email(email, event):
-    return blake2b(
-        email.encode("utf-8"), salt=event.slug.encode("utf-8")[:16], digest_size=16
-    ).hexdigest()
+    # Keyed with SECRET_KEY so that the hashes in the CSV export cannot be
+    # matched against known email addresses. Truncated to 32 hex characters
+    # to fit PublicVote.email_hash.
+    return salted_hmac(
+        f"pretalx_public_voting.hash_email.{event.pk}", email, algorithm="sha256"
+    ).hexdigest()[:32]
 
 
 def event_sign(data, event):
