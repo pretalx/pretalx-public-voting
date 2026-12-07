@@ -34,7 +34,7 @@ class SignupForm(forms.Form):
         super().__init__(*args, **kwargs)
 
     def clean_email(self):
-        email = self.cleaned_data.get("email")
+        email = self.cleaned_data.get("email").strip().lower()
         if not self.voting_settings.allowed_email_list:
             return email
         if email.strip().lower() in self.voting_settings.allowed_email_list:
