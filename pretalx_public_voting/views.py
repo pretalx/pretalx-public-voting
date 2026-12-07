@@ -14,6 +14,7 @@ from django.views.generic.edit import FormView
 from django.views.generic.list import ListView
 from django_context_decorator import context
 
+from pretalx.cfp.views.event import EventPageMixin
 from pretalx.common.views.mixins import PermissionRequired
 from pretalx.submission.models import Submission, SubmissionStates
 
@@ -32,7 +33,7 @@ SIGNUP_RATE_LIMIT_WINDOW = 3600  # seconds
 SIGNUP_RATE_LIMIT_THRESHOLD = 3  # confirmation mails per recipient per window
 
 
-class PublicVotingRequired:
+class PublicVotingRequired(EventPageMixin):
     @context
     @cached_property
     def voting_settings(self):

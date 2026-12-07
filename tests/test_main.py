@@ -3,7 +3,7 @@ import datetime as dt
 import pytest
 from django import forms
 from django.core import mail
-from django.test import RequestFactory
+from django.test import RequestFactory, override_settings
 from django.urls import resolve, reverse
 from django.utils.timezone import now
 from django_scopes import scope, scopes_disabled
@@ -166,6 +166,22 @@ def test_signup_allows_listed_email(client, voting_settings, email):
     assert len(mail.outbox) == 1
     signed = event_sign(hash_email("allowed@example.com", event), event)
     assert signed in mail.outbox[0].body
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("url_name", (SIGNUP_URL_NAME, THANKS_URL_NAME, TALKS_URL_NAME))
+@pytest.mark.parametrize(("is_public", "status"), ((True, 200), (False, 404)))
+def test_public_views_require_public_event(
+    client, voting_settings, signed_email, url_name, is_public, status
+):
+    event = voting_settings.event
+    event.is_public = is_public
+    event.save()
+    kwargs = {"event": event.slug}
+    if url_name == TALKS_URL_NAME:
+        kwargs["signed_user"] = signed_email
+    response = client.get(reverse(url_name, kwargs=kwargs))
+    assert response.status_code == status
 
 
 @pytest.mark.django_db
