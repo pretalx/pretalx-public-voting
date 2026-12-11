@@ -247,7 +247,7 @@ msgid ""
 msgstr ""
 "Bienvenue dans le processus de vote pour cet événement ! Le vote est ouvert "
 "au public, et nous devons d'abord confirmer votre adresse électronique. Vous"
-" n'aurez besoin de de le faire qu'une seule fois."
+" n'aurez besoin de le faire qu'une seule fois."
 
 #: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/signup.html:20
 msgid ""
