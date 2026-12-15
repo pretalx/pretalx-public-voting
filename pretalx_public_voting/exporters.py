@@ -20,16 +20,16 @@ class PublicVotingCSVExporter(CSVExporterMixin, BaseExporter):
         votes = (
             PublicVote.objects.filter(submission__event=self.event)
             .order_by("submission__code")
-            .select_related("submission")
+            .values_list("submission__code", "email_hash", "timestamp", "score")
         )
         data = [
             {
-                "code": vote.submission.code,
-                "voter": vote.email_hash,
-                "timestamp": vote.timestamp.isoformat(),
-                "score": vote.score,
+                "code": code,
+                "voter": email_hash,
+                "timestamp": timestamp.isoformat(),
+                "score": score,
             }
-            for vote in votes
+            for code, email_hash, timestamp, score in votes
         ]
 
         return fieldnames, data

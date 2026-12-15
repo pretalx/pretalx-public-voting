@@ -274,14 +274,22 @@ def test_submission_list_filter_by_track(
 def test_csv_exporter(event, voting_settings, submission):
     email_hash = hash_email("voter@example.com", event)
     with scopes_disabled():
-        PublicVote.objects.create(submission=submission, email_hash=email_hash, score=2)
+        vote = PublicVote.objects.create(
+            submission=submission, email_hash=email_hash, score=2
+        )
 
     with scopes_disabled():
         exporter = PublicVotingCSVExporter(event.wip_schedule)
         fieldnames, data = exporter.get_csv_data(request=None)
-    assert "code" in fieldnames
-    assert len(data) == 1
-    assert data[0]["score"] == 2
+    assert fieldnames == ["code", "voter", "timestamp", "score"]
+    assert data == [
+        {
+            "code": submission.code,
+            "voter": email_hash,
+            "timestamp": vote.timestamp.isoformat(),
+            "score": 2,
+        }
+    ]
 
 
 @pytest.mark.django_db
