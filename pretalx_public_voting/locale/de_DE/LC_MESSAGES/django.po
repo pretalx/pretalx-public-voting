@@ -27,7 +27,7 @@ msgstr "Ein Plugin für eine öffentliche Bewertung von Einreichungen in pretalx
 
 #: pretalx_public_voting/apps.py
 msgid "Settings"
-msgstr ""
+msgstr "Einstellungen"
 
 #: pretalx_public_voting/exporters.py
 msgid "Public Voting CSV"
@@ -101,7 +101,7 @@ msgstr ""
 
 #: pretalx_public_voting/forms.py
 msgid "Tracks"
-msgstr ""
+msgstr "Tracks"
 
 #: pretalx_public_voting/models.py
 msgid ""
@@ -155,16 +155,16 @@ msgid "Show the session image if one was uploaded."
 msgstr "Wenn ein Bild zum Vortrag hochgeladen wurde, dieses anzeigen."
 
 #: pretalx_public_voting/models.py
-#, fuzzy
-#| msgid "Show session image"
 msgid "Show session description"
-msgstr "Bild anzeigen"
+msgstr "Beschreibung anzeigen"
 
 #: pretalx_public_voting/models.py
 msgid ""
 "By default, only the abstract of each session is listed. By enabling this, "
 "the longer description text will also be shown."
 msgstr ""
+"Standardmäßig wird nur die Zusammenfassung jeder Einreichung angezeigt. Mit "
+"dieser Einstellung wird zusätzlich die längere Beschreibung angezeigt."
 
 #: pretalx_public_voting/models.py
 msgid "Minimum score"
@@ -196,15 +196,17 @@ msgstr ""
 
 #: pretalx_public_voting/models.py
 msgid "Limit to tracks"
-msgstr ""
+msgstr "Auf Tracks beschränken"
 
 #: pretalx_public_voting/models.py
 msgid "Limit to session types"
-msgstr ""
+msgstr "Auf Einreichungsarten beschränken"
 
 #: pretalx_public_voting/models.py
 msgid "If no session type is selected, then all submissions are shown."
 msgstr ""
+"Wenn keine Einreichungsart ausgewählt ist, werden alle Einreichungen "
+"angezeigt."
 
 #: pretalx_public_voting/models.py
 #: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
@@ -218,7 +220,7 @@ msgstr "Öffentliche Abstimmung"
 
 #: pretalx_public_voting/signals.py
 msgid "The public voting settings have been modified."
-msgstr ""
+msgstr "Die Einstellungen der öffentlichen Abstimmung wurden geändert."
 
 #: pretalx_public_voting/templates/pretalx_public_voting/settings.html
 msgid "Set up public voting"
@@ -226,7 +228,7 @@ msgstr "Öffentliche Abstimmung einrichten"
 
 #: pretalx_public_voting/templates/pretalx_public_voting/settings.html
 msgid "Download results CSV"
-msgstr ""
+msgstr "Ergebnisse als CSV herunterladen"
 
 #: pretalx_public_voting/templates/pretalx_public_voting/settings.html
 msgid "Go to public voting"
@@ -266,21 +268,20 @@ msgstr ""
 
 #: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Filter"
-msgstr ""
+msgstr "Filtern"
 
 #: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Reset filter"
-msgstr ""
+msgstr "Filter zurücksetzen"
 
 #: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "A filter is active. Only limited subset of all submission is shown."
 msgstr ""
+"Ein Filter ist aktiv. Es wird nur ein Teil der Einreichungen angezeigt."
 
 #: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
-#, fuzzy
-#| msgid "Click here to sign up for voting."
 msgid "Click here to reset."
-msgstr "Bitte klicke hier, um dich für die öffentliche Abstimmung anzumelden."
+msgstr "Klicke hier, um den Filter zurückzusetzen."
 
 #: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "This talk's header image"
@@ -288,19 +289,19 @@ msgstr "Das Titelbild des Vortags"
 
 #: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Copied!"
-msgstr ""
+msgstr "Kopiert!"
 
 #: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Type"
-msgstr ""
+msgstr "Art"
 
 #: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "No submissions yet."
-msgstr ""
+msgstr "Noch keine Einreichungen."
 
 #: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Saving…"
-msgstr ""
+msgstr "Wird gespeichert …"
 
 #: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Saved!"
