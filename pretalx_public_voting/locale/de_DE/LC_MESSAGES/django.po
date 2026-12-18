@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-28 15:20+0000\n"
+"POT-Creation-Date: 2026-12-18 23:15+0100\n"
 "PO-Revision-Date: 2022-01-11 17:27+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,28 +17,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.0\n"
 
-#: local/pretalx-public-voting/pretalx_public_voting/apps.py:12
+#: pretalx_public_voting/apps.py
 msgid "pretalx public voting plugin"
 msgstr "pretalx-Plugin für die offentliche Bewertung von Einreichungen"
 
-#: local/pretalx-public-voting/pretalx_public_voting/apps.py:14
+#: pretalx_public_voting/apps.py
 msgid "A public voting plugin for pretalx"
-msgstr ""
-"Ein Plugin für eine öffentliche Bewertung von Einreichungen in pretalx"
+msgstr "Ein Plugin für eine öffentliche Bewertung von Einreichungen in pretalx"
 
-#: local/pretalx-public-voting/pretalx_public_voting/apps.py:19
+#: pretalx_public_voting/apps.py
 msgid "Settings"
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/exporters.py:16
+#: pretalx_public_voting/exporters.py
 msgid "Public Voting CSV"
 msgstr "CSV der öffentlichen Bewertungen"
 
-#: local/pretalx-public-voting/pretalx_public_voting/forms.py:37
+#: pretalx_public_voting/forms.py
 msgid "This address is not allowed to cast a vote."
 msgstr "Diese E-Mail-Adresse kann keine Bewertungen abgeben."
 
-#: local/pretalx-public-voting/pretalx_public_voting/forms.py:58
+#: pretalx_public_voting/forms.py
 #, python-brace-format
 msgid ""
 "Hi,\n"
@@ -56,55 +55,55 @@ msgid ""
 msgstr ""
 "Hi,\n"
 "\n"
-"du hast dich für die Abstimmung der Einreichungen zur {event_name} registriert.\n"
+"du hast dich für die Abstimmung der Einreichungen zur {event_name} "
+"registriert.\n"
 "Bitte bestätige mit folgendem Link, dass deine E-Mail-Adresse korrekt ist:\n"
 "\n"
 "{vote_url}\n"
 "\n"
-"Falls du nicht dich nicht für die Stimmabgabe registriert hast, kannst du diese E-Mail einfach ignorieren.\n"
+"Falls du nicht dich nicht für die Stimmabgabe registriert hast, kannst du "
+"diese E-Mail einfach ignorieren.\n"
 "\n"
 "Vielen Dank, dass du an der öffentlichen Abstimmung teilnimmst!\n"
 "\n"
 "Das {event_name}-Team\n"
 
-#: local/pretalx-public-voting/pretalx_public_voting/forms.py:75
+#: pretalx_public_voting/forms.py
 msgid "Public voting registration"
 msgstr "Registrierung zur öffentlichen Abstimmung"
 
-#: local/pretalx-public-voting/pretalx_public_voting/forms.py:115
+#: pretalx_public_voting/forms.py
 msgid "No score"
 msgstr "Keine Wertung"
 
-#: local/pretalx-public-voting/pretalx_public_voting/forms.py:112
-#, fuzzy, python-format
-#| msgid ""
-#| "Please assign a score between {self.min_value} and {self.max_value}!"
+#: pretalx_public_voting/forms.py
+#, python-format
 msgid "Please assign a score between %(min)s and %(max)s!"
-msgstr ""
-"Bitte wähle eine Wertung zwischen {self.min_value} und {self.max_value}!"
+msgstr "Bitte wähle eine Wertung zwischen %(min)s und %(max)s!"
 
-#: local/pretalx-public-voting/pretalx_public_voting/forms.py:137
+#: pretalx_public_voting/forms.py
 #, python-brace-format
 msgid "Score label ({})"
 msgstr "Bezeichnung ({})"
 
-#: local/pretalx-public-voting/pretalx_public_voting/forms.py:139
+#: pretalx_public_voting/forms.py
 #, python-brace-format
 msgid ""
 "Human readable explanation of what a score of \"{}\" actually means, e.g. "
 "\"great!\"."
-msgstr "Menschenlesbare Erklärung, was die Wertung \"{}\" bedeutet, z.B. \"super\"."
+msgstr ""
+"Menschenlesbare Erklärung, was die Wertung \"{}\" bedeutet, z.B. \"super\"."
 
-#: local/pretalx-public-voting/pretalx_public_voting/forms.py:153
+#: pretalx_public_voting/forms.py
 msgid "Please assign a minimum score smaller than the maximum score!"
 msgstr ""
 "Bitte wähle eine Mindestwertung, die niedriger als die Höchstwertung ist!"
 
-#: local/pretalx-public-voting/pretalx_public_voting/forms.py:198
+#: pretalx_public_voting/forms.py
 msgid "Tracks"
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:23
+#: pretalx_public_voting/models.py
 msgid ""
 "No public votes will be possible before this time. Submissions will not be "
 "publicly visible."
@@ -112,11 +111,11 @@ msgstr ""
 "Vor diesem Zeitpunkt ist keine öffentliche Abstimmung möglich. Die "
 "Einreichungen sind dann nicht öffentlich einsehbar."
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:25
+#: pretalx_public_voting/models.py
 msgid "Start"
 msgstr "Beginn"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:31
+#: pretalx_public_voting/models.py
 msgid ""
 "No public votes will be possible after this time. Submissions will not be "
 "publicly visible."
@@ -124,70 +123,70 @@ msgstr ""
 "Nach diesem Zeitpunkt ist keine öffentliche Abstimmung mehr möglich. Die "
 "Einreichungen sind dann nicht mehr öffentlich einsehbar."
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:33
+#: pretalx_public_voting/models.py
 msgid "End"
 msgstr "Ende"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:38
+#: pretalx_public_voting/models.py
 msgid "Text"
 msgstr "Text"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:39
+#: pretalx_public_voting/models.py
 msgid "This text will be shown at the top of the public voting page."
 msgstr ""
 "Dieser Text wird ganz oben auf der öffentlichen Abstimmungsseite gezeigt."
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:44
+#: pretalx_public_voting/models.py
 msgid "Anonymise content"
 msgstr "Text anonymisieren"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:45
+#: pretalx_public_voting/models.py
 msgid "Hide speaker names and use anonymized content where available?"
 msgstr ""
 "Namen der Vortragenden verbergen und anonymisierten Text verwenden, soweit "
 "verfügbar?"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:49
+#: pretalx_public_voting/models.py
 msgid "Show session image"
 msgstr "Bild anzeigen"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:50
+#: pretalx_public_voting/models.py
 msgid "Show the session image if one was uploaded."
 msgstr "Wenn ein Bild zum Vortrag hochgeladen wurde, dieses anzeigen."
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:54
+#: pretalx_public_voting/models.py
 #, fuzzy
 #| msgid "Show session image"
 msgid "Show session description"
 msgstr "Bild anzeigen"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:56
+#: pretalx_public_voting/models.py
 msgid ""
 "By default, only the abstract of each session is listed. By enabling this, "
 "the longer description text will also be shown."
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:62
+#: pretalx_public_voting/models.py
 msgid "Minimum score"
 msgstr "Mindestwertung"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:63
+#: pretalx_public_voting/models.py
 msgid "The minimum score voters can assign"
 msgstr "Die geringste Wertung, die vergeben werden kann"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:67
+#: pretalx_public_voting/models.py
 msgid "Maximum score"
 msgstr "Höchstwertung"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:68
+#: pretalx_public_voting/models.py
 msgid "The maximum score voters can assign"
 msgstr "Die höchte Wertung, die vergeben werden kann"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:74
+#: pretalx_public_voting/models.py
 msgid "Allowed emails"
 msgstr "Erlaubte E-Mail-Adressen"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:76
+#: pretalx_public_voting/models.py
 msgid ""
 "You can limit who is allowed to cast a vote. Please enter one email address "
 "per line."
@@ -195,65 +194,69 @@ msgstr ""
 "Du kannst beschränken, wer eine Bewertung abgeben darf. Bitte gib eine "
 "Adresse pro Zeile ein."
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:80
+#: pretalx_public_voting/models.py
 msgid "Limit to tracks"
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:84
+#: pretalx_public_voting/models.py
 msgid "Limit to session types"
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:86
+#: pretalx_public_voting/models.py
 msgid "If no session type is selected, then all submissions are shown."
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:101
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:76
+#: pretalx_public_voting/models.py
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Score"
 msgstr "Wertung"
 
-#: local/pretalx-public-voting/pretalx_public_voting/signals.py:15
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:21
+#: pretalx_public_voting/signals.py
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Public voting"
 msgstr "Öffentliche Abstimmung"
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/settings.html:7
+#: pretalx_public_voting/signals.py
+msgid "The public voting settings have been modified."
+msgstr ""
+
+#: pretalx_public_voting/templates/pretalx_public_voting/settings.html
 msgid "Set up public voting"
 msgstr "Öffentliche Abstimmung einrichten"
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/settings.html:10
+#: pretalx_public_voting/templates/pretalx_public_voting/settings.html
 msgid "Download results CSV"
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/settings.html:13
+#: pretalx_public_voting/templates/pretalx_public_voting/settings.html
 msgid "Go to public voting"
 msgstr "Zur öffentlichen Abstimmung"
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/settings.html:18
+#: pretalx_public_voting/templates/pretalx_public_voting/settings.html
 msgid ""
 "Public voting will show your submissions publicly, and will allow anybody "
 "who provides a valid email address to vote. The email addresses are not "
 "saved, so the process is anonymous."
 msgstr ""
 "Die öffentliche Abstimmung zeigt alle Einreichungen öffentlich an und "
-"ermöglicht es jedem, der eine gültige E-Mail-Adresse hat, abzustimmen. "
-"E-Mail-Adressen werden nicht gespeichert. Die Abstimmung ist also anonym."
+"ermöglicht es jedem, der eine gültige E-Mail-Adresse hat, abzustimmen. E-"
+"Mail-Adressen werden nicht gespeichert. Die Abstimmung ist also anonym."
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/signup.html:11
+#: pretalx_public_voting/templates/pretalx_public_voting/signup.html
 msgid "Public voting signup"
 msgstr "Anmeldung zur öffentlichen Abstimmung"
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/signup.html:13
+#: pretalx_public_voting/templates/pretalx_public_voting/signup.html
 msgid ""
 "Welcome to the voting process for this event! Voting is open to the public, "
 "and we just need to confirm your email address first. You will only need to "
 "do this once."
 msgstr ""
 "Willkommen zur öffentlichen Abstimmung über die Einreichungen dieser "
-"Veranstaltung! Die Stimmabgabe steht jedem offen, wir brauchen nur deine "
-"E-Mail-Adresse."
+"Veranstaltung! Die Stimmabgabe steht jedem offen, wir brauchen nur deine E-"
+"Mail-Adresse."
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/signup.html:20
+#: pretalx_public_voting/templates/pretalx_public_voting/signup.html
 msgid ""
 "Please note that we do <strong>not</strong> store your email address, and "
 "all votes will be completely anonymous."
@@ -261,41 +264,53 @@ msgstr ""
 "Bitte beachte, dass wir deine E-Mail-Adresse <strong>nicht</strong> "
 "speichern und dass die Stimmabgabe vollständig anonym ist."
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:29
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Filter"
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:31
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Reset filter"
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:38
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "A filter is active. Only limited subset of all submission is shown."
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:39
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 #, fuzzy
 #| msgid "Click here to sign up for voting."
 msgid "Click here to reset."
 msgstr "Bitte klicke hier, um dich für die öffentliche Abstimmung anzumelden."
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:50
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "This talk's header image"
 msgstr "Das Titelbild des Vortags"
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:56
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Copied!"
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:65
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Type"
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:94
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
+msgid "No submissions yet."
+msgstr ""
+
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
+msgid "Saving…"
+msgstr ""
+
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
+msgid "Saved!"
+msgstr "Gespeichert!"
+
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Save!"
 msgstr "Speichern!"
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:100
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid ""
 "This page is invalid. Please double-check that you have followed a complete "
 "link to this place."
@@ -303,15 +318,15 @@ msgstr ""
 "Diese Seite ist nicht zulässig. Bitte vergewissere dich, dass du den "
 "gesamten Link verwendet hast."
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:103
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Click here to sign up for voting."
 msgstr "Bitte klicke hier, um dich für die öffentliche Abstimmung anzumelden."
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/thanks.html:5
+#: pretalx_public_voting/templates/pretalx_public_voting/thanks.html
 msgid "Thanks for signing up!"
 msgstr "Vielen Dank für deine Anmeldung!"
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/thanks.html:7
+#: pretalx_public_voting/templates/pretalx_public_voting/thanks.html
 msgid ""
 "Thanks for signing up for public voting. You've received an email with your "
 "personal link to the vote. If you don't see an email within five minutes, "
@@ -322,7 +337,7 @@ msgstr ""
 "Falls du innerhalb von fünf Minuten keine E-Mail erhalten hast, guck bitte "
 "im Spam nach!"
 
-#: local/pretalx-public-voting/pretalx_public_voting/views.py:190
+#: pretalx_public_voting/views.py
 msgid "Thank you for your vote!"
 msgstr "Vielen Dank für deine Stimmabgabe!"
 

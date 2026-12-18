@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-28 15:20+0000\n"
+"POT-Creation-Date: 2026-12-18 23:15+0100\n"
 "PO-Revision-Date: 2023-03-23 08:36+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,30 +15,31 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n <= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
+"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n "
+"<= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
 "X-Generator: Poedit 3.1.1\n"
 
-#: local/pretalx-public-voting/pretalx_public_voting/apps.py:12
+#: pretalx_public_voting/apps.py
 msgid "pretalx public voting plugin"
 msgstr "pretalx public voting plugin"
 
-#: local/pretalx-public-voting/pretalx_public_voting/apps.py:14
+#: pretalx_public_voting/apps.py
 msgid "A public voting plugin for pretalx"
 msgstr "Plugin pretalxu pro veřejné hlasování"
 
-#: local/pretalx-public-voting/pretalx_public_voting/apps.py:19
+#: pretalx_public_voting/apps.py
 msgid "Settings"
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/exporters.py:16
+#: pretalx_public_voting/exporters.py
 msgid "Public Voting CSV"
 msgstr "Veřejné hlasování - CSV"
 
-#: local/pretalx-public-voting/pretalx_public_voting/forms.py:37
+#: pretalx_public_voting/forms.py
 msgid "This address is not allowed to cast a vote."
 msgstr "Tato adresa nemá dovoleno hlasovat."
 
-#: local/pretalx-public-voting/pretalx_public_voting/forms.py:58
+#: pretalx_public_voting/forms.py
 #, python-brace-format
 msgid ""
 "Hi,\n"
@@ -67,50 +68,52 @@ msgstr ""
 "\n"
 "Organizátoři {event_name}\n"
 
-#: local/pretalx-public-voting/pretalx_public_voting/forms.py:75
+#: pretalx_public_voting/forms.py
 msgid "Public voting registration"
 msgstr "Registrace k veřejnému hlasování"
 
-#: local/pretalx-public-voting/pretalx_public_voting/forms.py:112
-#, fuzzy, python-format
-#| msgid ""
-#| "Please assign a score between {self.min_value} and {self.max_value}!"
-msgid "Please assign a score between %(min)s and %(max)s!"
-msgstr "Přiřaďte prosím skóre mezi {self.min_value} a {self.max_value}!"
+#: pretalx_public_voting/forms.py
+msgid "No score"
+msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/forms.py:137
+#: pretalx_public_voting/forms.py
+#, python-format
+msgid "Please assign a score between %(min)s and %(max)s!"
+msgstr "Přiřaďte prosím skóre mezi %(min)s a %(max)s!"
+
+#: pretalx_public_voting/forms.py
 #, python-brace-format
 msgid "Score label ({})"
 msgstr "Popisek skóre ({})"
 
-#: local/pretalx-public-voting/pretalx_public_voting/forms.py:139
+#: pretalx_public_voting/forms.py
 #, python-brace-format
 msgid ""
 "Human readable explanation of what a score of \"{}\" actually means, e.g. "
 "\"great!\"."
 msgstr "Slovní vysvětlení, co skóre „{}“ znamená, např. „skvělé“."
 
-#: local/pretalx-public-voting/pretalx_public_voting/forms.py:153
+#: pretalx_public_voting/forms.py
 msgid "Please assign a minimum score smaller than the maximum score!"
 msgstr "Zadejte prosím minimální skóre nižší než maximální skóre!"
 
-#: local/pretalx-public-voting/pretalx_public_voting/forms.py:198
+#: pretalx_public_voting/forms.py
 msgid "Tracks"
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:23
+#: pretalx_public_voting/models.py
 msgid ""
 "No public votes will be possible before this time. Submissions will not be "
 "publicly visible."
 msgstr ""
-"Před tímto termínem nebude možné veřejně hlasovat. Přihlášky nebudou veřejně"
-" dostupné."
+"Před tímto termínem nebude možné veřejně hlasovat. Přihlášky nebudou veřejně "
+"dostupné."
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:25
+#: pretalx_public_voting/models.py
 msgid "Start"
 msgstr "Začátek"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:31
+#: pretalx_public_voting/models.py
 msgid ""
 "No public votes will be possible after this time. Submissions will not be "
 "publicly visible."
@@ -118,40 +121,40 @@ msgstr ""
 "Po tomto termínu nebude možné veřejně hlasovat. Přihlášky nebudou veřejně "
 "dostupné."
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:33
+#: pretalx_public_voting/models.py
 msgid "End"
 msgstr "Konec"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:38
+#: pretalx_public_voting/models.py
 msgid "Text"
 msgstr "Text"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:39
+#: pretalx_public_voting/models.py
 msgid "This text will be shown at the top of the public voting page."
 msgstr "Tento text se zobrazí v horní části stránky s veřejným hlasováním."
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:44
+#: pretalx_public_voting/models.py
 msgid "Anonymise content"
 msgstr "Anonymizovat obsah"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:45
+#: pretalx_public_voting/models.py
 msgid "Hide speaker names and use anonymized content where available?"
 msgstr ""
 "Skrýt jména přednášejících a použít anonymizovaný obsah, kde je to možné?"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:49
+#: pretalx_public_voting/models.py
 msgid "Show session image"
 msgstr "Zobrazovat obrázek přednášky"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:50
+#: pretalx_public_voting/models.py
 msgid "Show the session image if one was uploaded."
 msgstr "Zobrazovat obrázek přednášky, který její autor nahrál."
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:54
+#: pretalx_public_voting/models.py
 msgid "Show session description"
 msgstr "Zobrazovat popis přednášky"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:56
+#: pretalx_public_voting/models.py
 msgid ""
 "By default, only the abstract of each session is listed. By enabling this, "
 "the longer description text will also be shown."
@@ -159,83 +162,87 @@ msgstr ""
 "Ve výchozím nastavení se zobrazuje abstrakt přednášky. Vybráním této volby "
 "se zobrazí také delší popis."
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:62
+#: pretalx_public_voting/models.py
 msgid "Minimum score"
 msgstr "Minimální skóre"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:63
+#: pretalx_public_voting/models.py
 msgid "The minimum score voters can assign"
 msgstr "Minimální skóre, kterou mohou hlasující udělit"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:67
+#: pretalx_public_voting/models.py
 msgid "Maximum score"
 msgstr "Maximální skóre"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:68
+#: pretalx_public_voting/models.py
 msgid "The maximum score voters can assign"
 msgstr "Maximální skóre, kterou mohou hlasující udělit"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:74
+#: pretalx_public_voting/models.py
 msgid "Allowed emails"
 msgstr "Povolené e-maily"
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:76
+#: pretalx_public_voting/models.py
 msgid ""
 "You can limit who is allowed to cast a vote. Please enter one email address "
 "per line."
 msgstr ""
-"Tady můžete omezit, kdo může veřejně hlasovat. Zadejte prosím jednu "
-"e-mailovou adresu na řádek."
+"Tady můžete omezit, kdo může veřejně hlasovat. Zadejte prosím jednu e-"
+"mailovou adresu na řádek."
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:80
+#: pretalx_public_voting/models.py
 msgid "Limit to tracks"
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:84
+#: pretalx_public_voting/models.py
 msgid "Limit to session types"
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:86
+#: pretalx_public_voting/models.py
 msgid "If no session type is selected, then all submissions are shown."
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/models.py:101
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:76
+#: pretalx_public_voting/models.py
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Score"
 msgstr "Skóre"
 
-#: local/pretalx-public-voting/pretalx_public_voting/signals.py:15
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:21
+#: pretalx_public_voting/signals.py
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Public voting"
 msgstr "Veřejné hlasování"
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/settings.html:7
+#: pretalx_public_voting/signals.py
+msgid "The public voting settings have been modified."
+msgstr ""
+
+#: pretalx_public_voting/templates/pretalx_public_voting/settings.html
 msgid "Set up public voting"
 msgstr "Nastavit veřejné hlasování"
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/settings.html:10
+#: pretalx_public_voting/templates/pretalx_public_voting/settings.html
 msgid "Download results CSV"
 msgstr "Stáhnout výsledky ve formátu CSV"
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/settings.html:13
+#: pretalx_public_voting/templates/pretalx_public_voting/settings.html
 msgid "Go to public voting"
 msgstr "Otevřít veřejné hlasování"
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/settings.html:18
+#: pretalx_public_voting/templates/pretalx_public_voting/settings.html
 msgid ""
 "Public voting will show your submissions publicly, and will allow anybody "
 "who provides a valid email address to vote. The email addresses are not "
 "saved, so the process is anonymous."
 msgstr ""
-"Veřejné hlasování ukáže všechny vaše přihlášky, a každý, kdo zadá platnou "
-"e-mailovou adresu, o nich bude moci hlasovat. E-mailové adresy se "
-"neukládají, takže je hlasování anonymní."
+"Veřejné hlasování ukáže všechny vaše přihlášky, a každý, kdo zadá platnou e-"
+"mailovou adresu, o nich bude moci hlasovat. E-mailové adresy se neukládají, "
+"takže je hlasování anonymní."
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/signup.html:11
+#: pretalx_public_voting/templates/pretalx_public_voting/signup.html
 msgid "Public voting signup"
 msgstr "Registrace k veřejnému hlasování"
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/signup.html:13
+#: pretalx_public_voting/templates/pretalx_public_voting/signup.html
 msgid ""
 "Welcome to the voting process for this event! Voting is open to the public, "
 "and we just need to confirm your email address first. You will only need to "
@@ -245,7 +252,7 @@ msgstr ""
 "budeme potřebovat jenom ověřit vaši e-mailovou adresu. Ověření stačí jenom "
 "jednou."
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/signup.html:20
+#: pretalx_public_voting/templates/pretalx_public_voting/signup.html
 msgid ""
 "Please note that we do <strong>not</strong> store your email address, and "
 "all votes will be completely anonymous."
@@ -253,41 +260,53 @@ msgstr ""
 "Vaši e-mailovou adresu <strong>nebudeme</strong> ukládat, a všechny hlasy "
 "jsou zcela anonymní."
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:29
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Filter"
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:31
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Reset filter"
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:38
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "A filter is active. Only limited subset of all submission is shown."
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:39
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 #, fuzzy
 #| msgid "Click here to sign up for voting."
 msgid "Click here to reset."
 msgstr "Pro registraci k hlasování klepněte sem."
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:50
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "This talk's header image"
 msgstr "Obrázek záhlaví této přednášky"
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:56
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Copied!"
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:65
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Type"
 msgstr ""
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:94
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
+msgid "No submissions yet."
+msgstr ""
+
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
+msgid "Saving…"
+msgstr ""
+
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
+msgid "Saved!"
+msgstr "Uloženo!"
+
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Save!"
 msgstr "Uložit!"
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:100
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid ""
 "This page is invalid. Please double-check that you have followed a complete "
 "link to this place."
@@ -295,25 +314,25 @@ msgstr ""
 "Tato stránka není platní. Zkontrolujte prosím, že jste správně otevřeli "
 "celou adresu odkazu."
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/submission_list.html:103
+#: pretalx_public_voting/templates/pretalx_public_voting/submission_list.html
 msgid "Click here to sign up for voting."
 msgstr "Pro registraci k hlasování klepněte sem."
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/thanks.html:5
+#: pretalx_public_voting/templates/pretalx_public_voting/thanks.html
 msgid "Thanks for signing up!"
 msgstr "Děkujeme za registraci!"
 
-#: local/pretalx-public-voting/pretalx_public_voting/templates/pretalx_public_voting/thanks.html:7
+#: pretalx_public_voting/templates/pretalx_public_voting/thanks.html
 msgid ""
 "Thanks for signing up for public voting. You've received an email with your "
 "personal link to the vote. If you don't see an email within five minutes, "
 "please also check your spam folder."
 msgstr ""
-"Děkujeme vám za registraci do veřejného hlasování. Poslali jsou vám e-mail s"
-" osobním odkazem pro hlasování. Pokud do přibližně pěti minut žádný e-mail "
+"Děkujeme vám za registraci do veřejného hlasování. Poslali jsou vám e-mail s "
+"osobním odkazem pro hlasování. Pokud do přibližně pěti minut žádný e-mail "
 "neuvidíte, zkontrolujte také složku se spamem a nevyžádanou poštou."
 
-#: local/pretalx-public-voting/pretalx_public_voting/views.py:190
+#: pretalx_public_voting/views.py
 msgid "Thank you for your vote!"
 msgstr "Děkujeme za váš hlas!"
 
