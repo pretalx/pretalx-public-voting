@@ -2,13 +2,14 @@ import random
 
 from django.contrib import messages
 from django.core.cache import cache
-from django.db.models import Case, OuterRef, Subquery, When
+from django.db.models import Case, Count, OuterRef, Q, Subquery, When
 from django.http import Http404, JsonResponse
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils.functional import cached_property
 from django.utils.timezone import now
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import ngettext
 from django.views.generic.base import TemplateView
 from django.views.generic.edit import FormView
 from django.views.generic.list import ListView
@@ -107,27 +108,12 @@ class SubmissionListView(PublicVotingRequired, ListView):
             data=self.request.GET, event=self.request.event, limit_tracks=limit_tracks
         )
 
-    def get_queryset(self):
-        if not self.hashed_email:
-            # If the use wasn't valid, there is no point of returning a
-            # QuerySet with the talks
-            return Submission.objects.none().order_by("pk")
-
-        votes = PublicVote.objects.filter(
-            email_hash=self.hashed_email, submission_id=OuterRef("pk")
-        ).values("score")
-
-        # Idea is from https://stackoverflow.com/questions/4916851/django-get-a-queryset-from-array-of-ids-in-specific-order/37648265#37648265
+    @cached_property
+    def eligible_submissions(self):
+        # Count the entire ballot, regardless of pagination or voter filters.
         base_qs = self.request.event.submissions.filter(
             state=SubmissionStates.SUBMITTED
         )
-
-        # Filter by 'submission_code' query parameter if provided
-        submission_code = self.request.GET.get("submission_code")
-        if submission_code:
-            base_qs = base_qs.filter(code=submission_code)
-
-        # Apply organizer-configured track limits
         tracks = self.voting_settings.limit_tracks.all()
         if tracks:
             base_qs = base_qs.filter(track__in=tracks)
@@ -135,17 +121,49 @@ class SubmissionListView(PublicVotingRequired, ListView):
         if submission_types:
             base_qs = base_qs.filter(submission_type__in=submission_types)
 
+        votes = PublicVote.objects.filter(
+            email_hash=self.hashed_email, submission_id=OuterRef("pk")
+        ).values("score")
+        return base_qs.annotate(score=Subquery(votes))
+
+    def voting_progress(self):
+        if not self.hashed_email:
+            return ""
+        counts = self.eligible_submissions.aggregate(
+            total=Count("pk"), remaining=Count("pk", filter=Q(score__isnull=True))
+        )
+        if not counts["total"]:
+            return ""
+        if not counts["remaining"]:
+            return _("You have voted on all submissions!")
+        return (
+            ngettext(
+                "%(remaining)d submission left to vote on.",
+                "%(remaining)d submissions left to vote on.",
+                counts["remaining"],
+            )
+            % counts
+        )
+
+    def get_queryset(self):
+        if not self.hashed_email:
+            return Submission.objects.none().order_by("pk")
+
+        base_qs = self.eligible_submissions
+        submission_code = self.request.GET.get("submission_code")
+        if submission_code:
+            base_qs = base_qs.filter(code=submission_code)
+
         # Apply user-selected filters from filter form
         if self.filter_form.is_valid():
             base_qs = self.filter_form.filter_queryset(base_qs)
 
+        # https://stackoverflow.com/a/37648265
         submission_pks = list(base_qs.values_list("pk", flat=True))
         random.seed(self.hashed_email)
         random.shuffle(submission_pks)
 
-        result = base_qs.annotate(score=Subquery(votes)).prefetch_related(
-            "speakers", "submission_type", "track"
-        )
+        result = base_qs.prefetch_related("speakers", "submission_type", "track")
         if not submission_pks:
             # A Case() without branches renders as ORDER BY NULL, which
             # PostgreSQL rejects, so we order the (empty) result.
@@ -178,6 +196,7 @@ class SubmissionListView(PublicVotingRequired, ListView):
 
         # Provide filter form to template
         result["filter_form"] = self.filter_form
+        result["progress"] = self.voting_progress()
 
         # Check if any filters are active
         if submission_code or (
@@ -214,7 +233,7 @@ class SubmissionListView(PublicVotingRequired, ListView):
         if request.POST.get("action") == "manual":
             messages.success(self.request, _("Thank you for your vote!"))
             return redirect(self.request.path)
-        return JsonResponse({})
+        return JsonResponse({"progress": self.voting_progress()})
 
 
 class PublicVotingSettingsView(PermissionRequired, FormView):

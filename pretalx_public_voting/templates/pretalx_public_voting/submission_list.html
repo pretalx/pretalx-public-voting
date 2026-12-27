@@ -112,10 +112,15 @@
             {% include "common/includes/pagination.html" %}
 
             <div id="save-bar">
+                <strong id="voting-progress" class="m-2" role="status">{{ progress }}</strong>
                 <i class="fa fa-spinner animate-spin d-none"></i>
                 <div id="js-save" class="m-2">
                     <span class="badge color-primary pretalx-vote-badge-primary d-none">{% translate "Saving…" %}</span>
                     <span class="badge color-success pretalx-vote-badge-success d-none">{% translate "Saved!" %}</span>
+                    <span
+                        class="text-danger d-none"
+                        role="alert"
+                    >{% translate "Could not save your votes. Please try again." %}</span>
                 </div>
                 <noscript>
                     <button class="btn btn-lg btn-info" name="action" value="manual">{% trans "Save!" %}</button>

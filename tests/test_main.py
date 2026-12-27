@@ -24,6 +24,7 @@ from pretalx_public_voting.signals import (
     register_data_exporter,
 )
 from pretalx_public_voting.utils import event_sign, event_unsign, hash_email
+from pretalx_public_voting.views import SubmissionListView
 
 SETTINGS_URL_NAME = "plugins:pretalx_public_voting:settings"
 SIGNUP_URL_NAME = "plugins:pretalx_public_voting:signup"
@@ -213,6 +214,74 @@ def test_submission_list_with_invalid_link(client, voting_settings, submission):
     response = client.get(url)
     assert response.status_code == 200
     assert len(response.context["submissions"]) == 0
+    assert b'id="voting-progress"' not in response.content
+    assert client.post(url).json()["progress"] == ""
+
+
+@pytest.mark.django_db
+def test_voting_progress_tracks_saved_votes(
+    client, voting_settings, submission, signed_email
+):
+    event = voting_settings.event
+    url = reverse(
+        TALKS_URL_NAME, kwargs={"event": event.slug, "signed_user": signed_email}
+    )
+    with scopes_disabled():
+        PublicVote.objects.create(submission=submission, email_hash="x" * 32, score=1)
+    remaining = "1 submission left to vote on."
+    complete = "You have voted on all submissions!"
+    key = f"{submission.code}-score"
+    assert remaining in client.get(url).content.decode()
+    assert client.post(url, {key: "99"}).json()["progress"] == remaining
+    assert client.post(url, {key: "2"}).json()["progress"] == complete
+    assert client.post(url, {key: "3"}).json()["progress"] == complete
+    assert complete in client.get(url).content.decode()
+    assert client.post(url, {key: "-"}).json()["progress"] == remaining
+
+
+@pytest.mark.django_db
+def test_voting_progress_across_pages_and_filters(
+    client, voting_settings, submission, signed_email, monkeypatch
+):
+    monkeypatch.setattr(SubmissionListView, "paginate_by", 1)
+    event = voting_settings.event
+    with scopes_disabled():
+        track = Track.objects.create(event=event, name="First")
+        other = Track.objects.create(event=event, name="Second")
+        submission.track = track
+        submission.save()
+        voting_settings.limit_tracks.set([track, other])
+        for item in (other, None):
+            event.submissions.create(
+                title="Another submission",
+                submission_type=submission.submission_type,
+                state="submitted",
+                track=item,
+            )
+    url = reverse(
+        TALKS_URL_NAME, kwargs={"event": event.slug, "signed_user": signed_email}
+    )
+    for params in (
+        {"page": 2},
+        {"track": [track.pk]},
+        {"submission_code": submission.code},
+    ):
+        response = client.get(url, params)
+        assert len(response.context["submissions"]) == 1
+        assert "2 submissions left to vote on." in response.content.decode()
+    response = client.post(
+        f"{url}?submission_code={submission.code}", {f"{submission.code}-score": "1"}
+    )
+    assert response.json()["progress"] == "1 submission left to vote on."
+
+
+@pytest.mark.django_db
+def test_voting_progress_without_submissions(client, voting_settings, signed_email):
+    url = reverse(
+        TALKS_URL_NAME,
+        kwargs={"event": voting_settings.event.slug, "signed_user": signed_email},
+    )
+    assert client.get(url).context["progress"] == ""
 
 
 @pytest.mark.django_db
