@@ -196,6 +196,7 @@ class PublicVotingSettingsForm(I18nModelForm):
             "anonymize_speakers",
             "show_session_image",
             "show_session_description",
+            "show_tracks",
             "limit_tracks",
             "limit_submission_types",
             "allowed_emails",

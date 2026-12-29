@@ -60,6 +60,11 @@ class PublicVotingSettings(models.Model):
         ),
         default=False,
     )
+    show_tracks = models.BooleanField(
+        verbose_name=_("Show tracks"),
+        help_text=_("Show each submission's track on the public voting page."),
+        default=False,
+    )
     min_score = models.IntegerField(
         default=1,
         verbose_name=_("Minimum score"),
