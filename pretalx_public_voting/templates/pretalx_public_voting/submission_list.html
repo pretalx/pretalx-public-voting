@@ -85,6 +85,11 @@
                                 <strong>{% trans "Type" %}:</strong> {{ submission.submission_type.name }}
                             </p>
                         {% endif %}
+                        {% if voting_settings.show_tracks and submission.track %}
+                            <p class="card-subtitle mb-2 text-muted">
+                                <strong>{% trans "Track" %}:</strong> {{ submission.track.name }}
+                            </p>
+                        {% endif %}
                         <div class="card-text">
                             {% if voting_settings.anonymize_speakers %}
                                 {{ submission|anonymised_value:"abstract"|rich_text|default:'-' }}

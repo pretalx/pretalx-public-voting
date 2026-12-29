@@ -80,6 +80,7 @@ def test_orga_can_save_settings(orga_client, event):
         "anonymize_speakers": "",
         "show_session_image": "on",
         "show_session_description": "",
+        "show_tracks": "on",
     }
     response = orga_client.post(url, data, follow=True)
     assert response.status_code == 200
@@ -87,6 +88,7 @@ def test_orga_can_save_settings(orga_client, event):
         settings = PublicVotingSettings.objects.get(event=event)
     assert settings.min_score == 1
     assert settings.max_score == 3
+    assert settings.show_tracks is True
 
     orga_client.post(url, data)
     with scopes_disabled():
@@ -300,6 +302,8 @@ def test_event_copy_copies_settings(event, voting_settings, with_dates):
         voting_settings.end = None
         voting_settings.save()
     with scopes_disabled():
+        voting_settings.show_tracks = True
+        voting_settings.save(update_fields=["show_tracks"])
         track = Track.objects.create(event=event, name="Track A")
         Track.objects.create(event=event, name="Track B")
         voting_settings.limit_tracks.add(track)
@@ -319,6 +323,7 @@ def test_event_copy_copies_settings(event, voting_settings, with_dates):
         new_settings = PublicVotingSettings.objects.get(event=new_event)
         assert new_settings.min_score == voting_settings.min_score
         assert new_settings.max_score == voting_settings.max_score
+        assert new_settings.show_tracks is True
         if with_dates:
             assert new_settings.start == voting_settings.start + dt.timedelta(days=7)
             assert new_settings.end == voting_settings.end + dt.timedelta(days=7)
@@ -504,6 +509,39 @@ def test_submission_list_limit_tracks_and_filter(
     response = client.get(url, {"track": [track_a.pk]})
     assert response.status_code == 200
     assert submission in response.context["submissions"]
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("show_tracks", "assign_track", "visible"),
+    ((False, True, False), (True, True, True), (True, False, False)),
+)
+def test_submission_list_track_labels(
+    client,
+    voting_settings,
+    submission,
+    track,
+    signed_email,
+    show_tracks,
+    assign_track,
+    visible,
+):
+    with scope(event=voting_settings.event):
+        voting_settings.show_tracks = show_tracks
+        voting_settings.save()
+        if assign_track:
+            submission.track = track
+            submission.save()
+    url = reverse(
+        TALKS_URL_NAME,
+        kwargs={"event": voting_settings.event.slug, "signed_user": signed_email},
+    )
+    response = client.get(url)
+    assert response.status_code == 200
+    if visible:
+        assert b"<strong>Track:</strong> Test Track" in response.content
+    else:
+        assert b"<strong>Track:</strong>" not in response.content
 
 
 @pytest.mark.django_db
